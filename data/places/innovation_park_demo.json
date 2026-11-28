@@ -1,0 +1,110 @@
+{
+  "place": {
+    "id": "innovation_park_demo",
+    "name": "Innovation Park (Generic Place Blueprint)",
+    "subtitle": "Demonstrating place-agnostic architectural graph support",
+    "defaultOriginId": "ip_main_lobby",
+    "bounds": {
+      "width": 900,
+      "height": 600,
+      "metersPerUnit": 1.0
+    }
+  },
+  "zones": [
+    { "id": "ip_campus", "label": "INNOVATION PARK PRECINCT", "type": "campus", "x": 45, "y": 45, "width": 810, "height": 510 },
+    { "id": "ip_courtyard", "label": "Central Courtyard", "type": "lawn", "x": 340, "y": 210, "width": 220, "height": 170 }
+  ],
+  "nodes": [
+    {
+      "id": "ip_main_lobby",
+      "label": "Main Gate & Reception Pavilion",
+      "shortLabel": "Main Gate",
+      "category": "Gate",
+      "type": "gate",
+      "x": 115,
+      "y": 300,
+      "footprint": { "shape": "rect", "x": 75, "y": 255, "w": 80, "h": 90 },
+      "accessible_entrance": true,
+      "has_ramp": true,
+      "description": "Primary transit drop-off and visitor registration hub."
+    },
+    {
+      "id": "ip_tower_a",
+      "label": "Engineering Tower A",
+      "shortLabel": "Tower A",
+      "category": "Department",
+      "type": "building",
+      "x": 340,
+      "y": 115,
+      "footprint": { "shape": "rect", "x": 270, "y": 75, "w": 140, "h": 80 },
+      "accessible_entrance": true,
+      "has_ramp": true,
+      "has_elevator": true,
+      "description": "R&D labs and prototyping suites."
+    },
+    {
+      "id": "ip_auditorium",
+      "label": "Grand Townhall Auditorium",
+      "shortLabel": "Auditorium",
+      "category": "Auditorium",
+      "type": "landmark",
+      "x": 640,
+      "y": 125,
+      "footprint": { "shape": "rect", "x": 570, "y": 80, "w": 140, "h": 90 },
+      "accessible_entrance": true,
+      "has_ramp": true,
+      "description": "Keynote and demo-day auditorium."
+    },
+    {
+      "id": "ip_cafe",
+      "label": "Central Commons & Cafeteria",
+      "shortLabel": "Commons Cafe",
+      "category": "Amenities",
+      "type": "building",
+      "x": 640,
+      "y": 465,
+      "footprint": { "shape": "rect", "x": 575, "y": 425, "w": 130, "h": 80 },
+      "accessible_entrance": true,
+      "has_ramp": true,
+      "description": "Food court and collaborative lounges."
+    },
+    {
+      "id": "ip_medical",
+      "label": "Wellness & First-Aid Clinic",
+      "shortLabel": "Wellness Clinic",
+      "category": "Medical",
+      "type": "building",
+      "x": 340,
+      "y": 470,
+      "footprint": { "shape": "rect", "x": 275, "y": 430, "w": 130, "h": 80 },
+      "accessible_entrance": true,
+      "has_ramp": true,
+      "description": "Medical assistance and quiet rooms."
+    },
+    { "id": "ip_j_west", "label": "West Plaza", "shortLabel": "", "category": "Junction", "type": "junction", "x": 250, "y": 300, "hidden": true },
+    { "id": "ip_j_east", "label": "East Plaza", "shortLabel": "", "category": "Junction", "type": "junction", "x": 640, "y": 300, "hidden": true }
+  ],
+  "edges": [
+    { "id": "ip_e1", "from": "ip_main_lobby", "to": "ip_j_west", "name": "Entry Boulevard", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": true, "status": "open" },
+    { "id": "ip_e2", "from": "ip_j_west", "to": "ip_tower_a", "name": "North Skywalk Steps", "surface": "stairs", "step_free": false, "has_ramp": false, "motorable": false, "status": "open" },
+    { "id": "ip_e3", "from": "ip_j_west", "to": "ip_medical", "name": "South Ramp Promenade", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": true, "status": "open" },
+    { "id": "ip_e4", "from": "ip_tower_a", "to": "ip_auditorium", "name": "North Connector", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": true, "status": "open" },
+    { "id": "ip_e5", "from": "ip_medical", "to": "ip_cafe", "name": "South Boulevard", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": true, "status": "open" },
+    { "id": "ip_e6", "from": "ip_j_east", "to": "ip_auditorium", "name": "Auditorium Ramp", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": true, "status": "open" },
+    { "id": "ip_e7", "from": "ip_j_east", "to": "ip_cafe", "name": "Cafe Promenade", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": false, "status": "open" },
+    { "id": "ip_e8", "from": "ip_j_west", "to": "ip_j_east", "name": "Central Courtyard Ramp", "surface": "paved", "step_free": true, "has_ramp": true, "motorable": false, "status": "open" }
+  ],
+  "events": [
+    {
+      "id": "ev_ip_demoday",
+      "title": "Architecture Blueprint Demo Day",
+      "node_id": "ip_auditorium",
+      "venue_detail": "Grand Townhall Stage",
+      "date_time": "Today • 03:00 PM",
+      "category": "Showcase",
+      "expected_crowd": "High",
+      "notes": "Demonstrates loading any custom place JSON into the navigation engine.",
+      "active": true
+    }
+  ]
+}
